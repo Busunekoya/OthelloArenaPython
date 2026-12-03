@@ -15,9 +15,9 @@ def get_action(board, moves):
     戻り値: moves の中の 1 つ ([x, y])。
 	"""
 	# 見本: 合法手の中からランダムに選ぶ
-	print(moves)
+	#print(moves)
     # 戦略1
-	return moves[0]
+	#return moves[0]
 	# 戦略2
-	#return moves[-1]
+	return moves[-1]
     #return random.choice(moves)
