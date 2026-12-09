@@ -3,9 +3,53 @@
 
 import random
 
+def get_board_after_move(board, move):
+    """
+    合法手 move ([x, y]) を打った後の盤面を、新しい二次元配列で返す。
+
+    board[y][x] は自分の石 = 1、相手の石 = -1、空き = 0。
+    例: next_board = get_board_after_move(board, moves[0])
+    元の board は変更しない。
+    """
+    height = len(board)
+    if height == 0: raise ValueError("board が空です。")
+
+    width = len(board[0])
+    if width == 0 or any(len(row) != width for row in board):
+        raise ValueError("board は空でない長方形である必要があります。")
+
+    x, y = move
+    if not (0 <= x < width and 0 <= y < height) or board[y][x] != 0:
+        raise ValueError(f"move は盤面上の空きマスである必要があります: {move}")
+
+    flips = []
+    for dx, dy in (
+        (-1, -1), (0, -1), (1, -1),
+        (-1, 0),             (1, 0),
+        (-1, 1),  (0, 1),  (1, 1),
+    ):
+        line = []
+        nx, ny = x + dx, y + dy
+        while 0 <= nx < width and 0 <= ny < height and board[ny][nx] == -1:
+            line.append((nx, ny))
+            nx += dx
+            ny += dy
+
+        if line and 0 <= nx < width and 0 <= ny < height and board[ny][nx] == 1:
+            flips.extend(line)
+
+    if not flips:
+        raise ValueError(f"石をひっくり返せない手です: {move}")
+
+    next_board = [row[:] for row in board]
+    next_board[y][x] = 1
+    for flip_x, flip_y in flips:
+        next_board[flip_y][flip_x] = 1
+    return next_board
+
 
 def get_action(board, moves):
-	"""次の一手を返す。
+    """次の一手を返す。
 
     board: 盤面。board[y][x] で、自分の石 = 1、相手の石 = -1、空き = 0。
     (黒番でも白番でも、自分の石が 1 になるようにそろえて渡されます)
@@ -14,10 +58,10 @@ def get_action(board, moves):
 
     戻り値: moves の中の 1 つ ([x, y])。
 	"""
-	# 見本: 合法手の中からランダムに選ぶ
-	#print(moves)
+    # 見本: 合法手の中からランダムに選ぶ
+    # #print(moves)
     # 戦略1
-	#return moves[0]
-	# 戦略2
-	return moves[-1]
-    #return random.choice(moves)
+    # #return moves[0]
+    # 戦略2
+    return moves[-1]
+    # #return random.choice(moves)
