@@ -12,16 +12,19 @@ def get_board_after_move(board, move):
     元の board は変更しない。
     """
     height = len(board)
+    """
     if height == 0: raise ValueError("board が空です。")
-
+    """
     width = len(board[0])
+    """
     if width == 0 or any(len(row) != width for row in board):
         raise ValueError("board は空でない長方形である必要があります。")
-
+    """
     x, y = move
+    """
     if not (0 <= x < width and 0 <= y < height) or board[y][x] != 0:
         raise ValueError(f"move は盤面上の空きマスである必要があります: {move}")
-
+    """
     flips = []
     for dx, dy in (
         (-1, -1), (0, -1), (1, -1),
