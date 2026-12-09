@@ -58,6 +58,11 @@ def get_action(board, moves):
 
     戻り値: moves の中の 1 つ ([x, y])。
 	"""
+    for i in range(len(moves)):
+        print(i)
+        nextBoard = get_board_after_move(board,moves[i])
+        for j in nextBoard:
+            print(j)
     # 見本: 合法手の中からランダムに選ぶ
     # #print(moves)
     # 戦略1
