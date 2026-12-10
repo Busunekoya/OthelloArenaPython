@@ -50,6 +50,15 @@ def get_board_after_move(board, move):
         next_board[flip_y][flip_x] = 1
     return next_board
 
+def count_stone_board(board):
+    myStone = 0
+    enemyStone = 0
+
+    for line in board:
+        myStone += line.count(1)
+        enemyStone += line.count(-1)
+
+    return myStone,enemyStone
 
 def get_action(board, moves):
     """次の一手を返す。
@@ -61,11 +70,48 @@ def get_action(board, moves):
 
     戻り値: moves の中の 1 つ ([x, y])。
 	"""
+    cornerPoses = [0,0],[boardLen - 1,boardLen -1],[0,boardLen -1],[boardLen-1,0]
+    boardLen = len(board)
+    candidacyBoards = []
+    for move in moves:
+        if move in cornerPoses:
+            return move
+        
+        candidacyBoards.append(BoardInfo(board,move))
+    """
+    weekPoses = []
+    for pos in cornerPoses:
+        for dx, dy in ((-1, -1),(0, -1),(1, -1),(-1, 0),(1, 0),(-1, 1),(0, 1),(1, 1)):
+            weekCandidate = [pos[0]+dx,pos[1]+dy]
+            if 0 < weekCandidate[0] and weekCandidate[0] < len(board):
+                if 0 < weekCandidate[1] and weekCandidate[1] < len(board[0]):
+                    weekPoses.append(weekCandidate)
+    """
+    candidacyBoards.sort(key=lambda board_info: board_info.diff, reverse=True)
+
+    for nextboard in candidacyBoards:
+        print(nextboard.diff)
+
+    myStone,enemyStone = count_stone_board(board)
+
+    if myStone >= enemyStone:
+        # 角周りの弱いところは飛ばしたい
+
+        return candidacyBoards[-1].move
+    else:
+        return candidacyBoards[0].move
+    
+    """
+    boardInfo = BoardInfo(board)
+    candidacyBoards = []
+    print(f"{boardInfo.myStone},{boardInfo.enemyStone}")
     for i in range(len(moves)):
         print(i)
         nextBoard = get_board_after_move(board,moves[i])
+        candidacyBoards.append(BoardInfo(nextBoard))
         for j in nextBoard:
             print(j)
+    """
     # 見本: 合法手の中からランダムに選ぶ
     # #print(moves)
     # 戦略1
@@ -73,3 +119,14 @@ def get_action(board, moves):
     # 戦略2
     return moves[-1]
     # #return random.choice(moves)
+
+class BoardInfo:
+    def __init__(self,board,move):
+        self.move = move
+
+        nextBoard = get_board_after_move(board,move)
+        self.myStone,self.enemyStone = count_stone_board(nextBoard)
+        self.diff = self.myStone - self.enemyStone
+        self.weekScore = 0
+        #for i in move:
+            
