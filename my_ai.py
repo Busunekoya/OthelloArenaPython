@@ -96,7 +96,7 @@ def get_action(board, moves):
 
     if myStone >= enemyStone:
         # 角周りの弱いところは飛ばしたい
-
+        candidacyBoards.sort(key=lambda board_info: board_info.weekScore,reverse=True)
         return candidacyBoards[-1].move
     else:
         return candidacyBoards[0].move
@@ -128,5 +128,21 @@ class BoardInfo:
         self.myStone,self.enemyStone = count_stone_board(nextBoard)
         self.diff = self.myStone - self.enemyStone
         self.weekScore = 0
-        #for i in move:
-            
+        
+        height = len(board)
+        for i in move:
+            if i == 1:
+                self.weekScore += 1
+            elif i == height -2:
+                self.weekScore += 1
+
+        cornerPoints = [[0,0],[0,height -1],[height -1,0],[height -1,height-1]]
+        for cornerPoint in cornerPoints:
+            weekPoints = []
+            for diff in ((-1, -1),(0, -1),(1, -1),(-1, 0),(1, 0),(-1, 1),(0, 1),(1, 1)):
+                weekPoints.append([cornerPoint[0]+diff[0],cornerPoint[1]+diff[1]])
+
+            for weekPoint in weekPoints:
+                if weekPoint[0] == move[0]:
+                    if weekPoint[1] == move[1]:
+                        self.weekScore += 1
