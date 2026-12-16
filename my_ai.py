@@ -70,8 +70,8 @@ def get_action(board, moves):
 
     戻り値: moves の中の 1 つ ([x, y])。
 	"""
-    cornerPoses = [0,0],[boardLen - 1,boardLen -1],[0,boardLen -1],[boardLen-1,0]
     boardLen = len(board)
+    cornerPoses = [0,0],[boardLen - 1,boardLen -1],[0,boardLen -1],[boardLen-1,0]
     candidacyBoards = []
     for move in moves:
         if move in cornerPoses:
