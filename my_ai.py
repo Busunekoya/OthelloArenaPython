@@ -309,6 +309,8 @@ class HeartOthello:
 
 import random
 
+heartAI = HeartOthello()
+
 def get_board_after_move(board, move):
     """
     合法手 move ([x, y]) を打った後の盤面を、新しい二次元配列で返す。
@@ -380,8 +382,8 @@ def get_action(board, moves):
     cornerPoses = [0,0],[boardLen - 1,boardLen -1],[0,boardLen -1],[boardLen-1,0]
     candidacyBoards = []
     for move in moves:
-        if move in cornerPoses:
-            return move
+        #if move in cornerPoses:
+            #return move
         
         candidacyBoards.append(BoardInfo(board,move))
     """
@@ -399,9 +401,8 @@ def get_action(board, moves):
         print(nextboard.diff)
 
     myStone,enemyStone = count_stone_board(board)
-
+    
     if myStone >= enemyStone:
-        heartAI = HeartOthello()
         return heartAI.get_action(board,moves)
         """
         # 角周りの弱いところは飛ばしたい
@@ -409,7 +410,7 @@ def get_action(board, moves):
         return candidacyBoards[-1].move
         """
     else:
-        return candidacyBoards[0].move
+        return heartAI.get_action(board,moves)#candidacyBoards[0].move
     
     """
     boardInfo = BoardInfo(board)
