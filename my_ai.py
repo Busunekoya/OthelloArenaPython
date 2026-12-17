@@ -32,15 +32,15 @@ class HeartOthello:
     # weights = (ハートの重み, 強さの重み)
     def evaluate(self,board, heart, weights):
         score = 0
-        my_stones = 0
+        #my_stones = 0
 
         for x in range(8):
             for y in range(8):
                 if board[x][y] == heart[x][y]:
                     score += 1
-                if board[x][y] == 1:
-                    my_stones += 1
-
+                #if board[x][y] == 1:
+                    #my_stones += 1
+        return score
         # 自分の石が全消しされた場合
         if my_stones == 0:
             return -10000
@@ -100,7 +100,6 @@ class HeartOthello:
             strength += 10 * board[x][y]
 
         return score * heart_weight + strength * strength_weight
-
 
     # 反転できる石を調べる
     def get_flips(self,board, x, y, player):
