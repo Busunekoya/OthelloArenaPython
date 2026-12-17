@@ -457,6 +457,3 @@ class BoardInfo:
                 if weekPoint[0] == move[0]:
                     if weekPoint[1] == move[1]:
                         self.weekScore += 1
-
-#B-7
-
